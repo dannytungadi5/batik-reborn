@@ -113,6 +113,13 @@ $("ctl-rotation").oninput = (e) => {
   $("out-rotation").textContent = `${state.rotation}°`;
   renderCloth();
 };
+$("btn-reset").onclick = () => {
+  state.scale = 1;
+  state.density = 1;
+  state.rotation = state.motif.defaultRotation || 0;
+  state.palette = PALETTES[0];
+  refresh();
+};
 $("btn-random").onclick = () => {
   state.seed = (Math.random() * 0xffffffff) >>> 0;
   state.palette = randomPalette(state.seed);

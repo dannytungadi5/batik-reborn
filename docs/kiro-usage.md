@@ -41,5 +41,10 @@ this suite to validate every change it made.
 
 Design review feedback (sharpen parang blade tips, enlarge mega mendung
 clouds) was implemented by Kiro in the motif generators, each time validated
-against the PBT suite. Final density tuning of the parang rows was applied by
-hand and re-validated with the same suite.
+against the PBT suite. A second visual review round then drove the final
+geometry: slimmer parang blades with one straight cutting edge (H = L/3),
+larger and fewer mega mendung cloud heads with clear sky between them (max
+two nested layers), a density clamp so parang stays readable at 3x, and a
+scale-transform fix in the SVG exporter. These last edits were applied by
+hand and verified visually with zoomed screenshots of the live render - the
+PBT suite guards geometry, not looks.

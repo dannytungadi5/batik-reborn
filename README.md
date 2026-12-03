@@ -56,7 +56,7 @@ wrap pairing (every wrapped element has an unwrapped source).
 ## Local MCP server
 
 `mcp/batik-motifs.js` is a small stdio MCP server that exposes the motif
-catalog to Kiro (`list_motifs`, `motif_info`, `validate_motif`). It is wired
+catalog to Kiro (`list_motifs`, `get_motif`, `validate_motif`). It is wired
 in `.kiro/settings/mcp.json`.
 
 ## Built with Kiro

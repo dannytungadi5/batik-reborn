@@ -9,14 +9,12 @@ function blade(x, y, L, H, fill, mirror) {
   const m = mirror ? -1 : 1;
   const d = [
     `M${x.toFixed(2)} ${y.toFixed(2)}`,
-    // Long upper sweep toward the tip, widest point at ~25% of length (shallow belly)
-    `C${(x + L * 0.15).toFixed(2)} ${(y - m * H * 0.4).toFixed(2)} ${(x + L * 0.28).toFixed(2)} ${(y - m * H * 0.65).toFixed(2)} ${(x + L * 0.65).toFixed(2)} ${(y - m * H * 0.85).toFixed(2)}`,
-    // Converge to sharp point - both edges meet at the same coordinate
-    `C${(x + L * 0.85).toFixed(2)} ${(y - m * H * 0.95).toFixed(2)} ${(x + L * 0.98).toFixed(2)} ${(y - m * H * 1.0).toFixed(2)} ${(x + L * 1.0).toFixed(2)} ${(y - m * H * 1.0).toFixed(2)}`,
-    // Return sweep forms the modest belly (widest at ~20-25% of blade length)
-    `C${(x + L * 0.98).toFixed(2)} ${(y - m * H * 0.98).toFixed(2)} ${(x + L * 0.75).toFixed(2)} ${(y - m * H * 0.72).toFixed(2)} ${(x + L * 0.25).toFixed(2)} ${(y + m * H * 0.28).toFixed(2)}`,
-    // Close back to origin with slight hook at the base
-    `C${(x + L * 0.12).toFixed(2)} ${(y + m * H * 0.42).toFixed(2)} ${(x + L * 0.04).toFixed(2)} ${(y + m * H * 0.25).toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)}`,
+    // Straight cutting edge from base to pointed tip - the knife read
+    `L${(x + L).toFixed(2)} ${(y - m * H).toFixed(2)}`,
+    // Curved spine back down: shallow S-belly, widest near the base
+    `C${(x + L * 0.72).toFixed(2)} ${(y - m * H * 0.62).toFixed(2)} ${(x + L * 0.4).toFixed(2)} ${(y - m * H * 0.1).toFixed(2)} ${(x + L * 0.16).toFixed(2)} ${(y + m * H * 0.3).toFixed(2)}`,
+    // Slight hook closing at the base
+    `C${(x + L * 0.07).toFixed(2)} ${(y + m * H * 0.38).toFixed(2)} ${(x + L * 0.02).toFixed(2)} ${(y + m * H * 0.18).toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)}`,
     "Z",
   ].join("");
   return path(d, fill);
@@ -27,17 +25,19 @@ export default {
   name: "Parang",
   defaultRotation: 45,
   tile({ density = 1 }) {
-    const h = 150 / density;
-    return { w: 190 / density, h };
+    const d = Math.min(density, 2); // clamp: blades stay readable
+    const h = 150 / d;
+    return { w: 190 / d, h };
   },
   render({ colors, density = 1 }) {
-    const w = 190 / density, h = 150 / density;
+    const d = Math.min(density, 2);
+    const w = 190 / d, h = 150 / d;
     const [, cream, mid, deep, accent] = colors;
     const els = [];
     // L:H = 3:1 — slim elongated scimitar; belly at most ~0.25*L wide
     // L sized for 3.5-4.5 blades across tile width; H is 1/3 of L (shallow belly height)
     const L = w * 0.26;   // blade length (~0.26 of tile width → ~4 blades across)
-    const H = L / 1.8;    // belly tall enough that adjacent rows interlock
+    const H = L / 3;      // L:H = 3:1 — slim blade, belly under 1/3 of length
     // Torus margin must cover the full blade extent: L forward + H perpendicular
     const margin = Math.max(L, H) * 1.1;
 
