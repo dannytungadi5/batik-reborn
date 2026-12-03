@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resurrecting batik with Kiro: how a 400-year-old craft became living code</title>
+  <meta name="description" content="For Kiroween 2026 (Resurrection): bringing 400-year-old Javanese batik back as living code with Kiro.">
+  <style>
+    body { font-family: Georgia, 'Times New Roman', serif; max-width: 680px; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.7; color: #242424; }
+    img.hero { width: 100%; border-radius: 6px; }
+    h1 { font-size: 2rem; line-height: 1.25; }
+    h2 { margin-top: 2.2rem; }
+    a { color: #1a8917; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 2.5rem 0; }
+  </style>
+</head>
+<body>
+  <article>
+    <h1>Resurrecting batik with Kiro: how a 400-year-old craft became living code</h1>
+    <img class="hero" src="/assets/blog-hero.png" alt="Batik Reborn: procedurally generated parang and mega mendung motifs, drawn as SVG geometry">
+      <p><em>This post is part of my submission to Kiroween 2026, the Kiro hackathon (category: Resurrection).</em></p>
+      <p>A piece of hand-drawn batik tulis can take months. An artisan leans over stretched cloth with a canting, a small copper pen that drips hot wax, and draws every line by hand. Parang blades must flow unbroken. Truntum stars must stay small and even. The clouds of Mega Mendung must curl, never stack. Break the rules and the cloth loses its meaning, sometimes literally: certain patterns were once forbidden outside the Javanese royal courts.</p>
+      <p>It is a gorgeous, demanding, and quietly disappearing craft. For Kiroween's Resurrection track, I wanted to bring it back, not as a museum piece, but as living code: <strong>Batik Reborn</strong>, a procedural batik atelier that runs entirely in your browser. Six classic Javanese motifs, drawn as geometry. No images, no servers, no accounts. Try it at <a href="https://batik-reborn.pages.dev">batik-reborn.pages.dev</a>. The source is MIT-licensed on <a href="https://github.com/dannytungadi5/batik-reborn">GitHub</a>.</p>
+      <h2>The hard part is not the drawing, it is the respect</h2>
+      <p>Procedurally generating "a pattern" is easy. Generating a pattern that a Javanese grandmother would still recognize as her motif is not. Each of the six motifs carries constraints that are cultural, not decorative:</p>
+      <ul><li><strong>Parang</strong> is a diagonal of interlocking blades. The diagonal must never be cut off, because continuity is the whole point: an unbroken struggle, strength, never giving up.</li><li><strong>Kawung</strong> arranges four ellipses around a still center: purity, balance, justice. Squash the ratio and it stops being kawung.</li><li><strong>Mega Mendung</strong>, the rain-cloud motif from Cirebon, carries Chinese xiangyun ancestry. The clouds must read as scrolls that curl inward, each one standing alone with open sky around it. My first version drew them as neat concentric domes. It looked like fish scales. It was wrong, and it took two redesigns to see why.</li></ul>
+      <p>Encoding that kind of judgment is where Kiro changed how I worked.</p>
+      <h2>Steering: teaching the tool the craft before asking it to build</h2>
+      <p>My favorite thing about Kiro is steering. Before writing a line of motif code, I wrote steering documents that describe how batik behaves: what makes parang read as parang, why mega mendung clouds curl instead of stack, what "respectful interpretation" means when a computer does the drawing.</p>
+      <p>From that point on, every Kiro session started with the craft already loaded. I was not re-explaining batik to a fresh assistant each time. I was working with something that had been told the rules of the tradition and kept honoring them while we iterated. When I asked for "slimmer parang blades," the next cut kept the unbroken diagonal and the straight cutting edge, because the steering said those are sacred. I stopped prompting and started curating. That is a genuinely different way to build.</p>
+      <h2>Specs and hooks: the rules became executable</h2>
+      <p>Each motif got a Kiro spec: the tile geometry, the invariants, the cultural constraints written as testable properties. Then agent hooks wired the test suite to run on every save. The suite is property-based: 4,803 checks across all six motifs on each run, verifying things like "the pattern tiles seamlessly at every density" and "parang blades stay readable when shrunk."</p>
+      <p>This caught real bugs. At one point a scale transform in the tiling engine subtly broke seamlessness at non-integer scales. I would have shipped that. The hook ran the properties on save, the seam check failed, and the fix landed before the deploy. It felt less like using a tool and more like working next to a very patient batik master who taps your shoulder every time a line goes crooked.</p>
+      <h2>The Mega Mendung humbled me twice</h2>
+      <p>The cloud motif deserved its own paragraph, because it failed review twice. Round one: too many clouds, too many layers, and every head a symmetric dome. I fixed the counts and kept the domes. Round two feedback was blunt: the unit shape itself is wrong. Real mega mendung clouds are scrolls, asymmetric, varied in size, each one curling like a breaking wave with short rain bands trailing underneath.</p>
+      <p>The fix was a full redraw: an Archimedean spiral that tightens as it winds, rendered as two graded bands with a rounded cap where the scroll opens, plus trailing crescents, with each cloud's size, tilt, and curl direction randomized from the pattern seed. Because the steering and specs already encoded what the motif <em>means</em>, the rewrite stayed honest while the geometry changed completely. And the seeded randomness means every generated cloth is unique, the way no two hand-drawn cloths are identical.</p>
+      <h2>What I learned</h2>
+      <ol><li><strong>Cultural constraints make excellent specs.</strong> "The diagonal must never be cut" is a better test than most acceptance criteria I have written professionally.</li><li><strong>Steering compounds.</strong> One hour of writing down the craft saved me from re-explaining it in every session, and it kept five separate build sessions consistent with each other.</li><li><strong>Hooks change your courage.</strong> When 4,803 checks run on every save, you refactor boldly. The tool absorbs the fear.</li><li><strong>Resurrection is not copying.</strong> A scan of old batik would be a museum. Code that follows the same rules as the masters, and generates cloths that have never existed before, is closer to keeping the tradition alive.</li></ol>
+      <p>Indonesian batik was inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2009. The generated patterns on my site are respectful interpretations, and the site says so plainly: hand-drawn batik tulis, waxed line by line, remains the irreplaceable art. If Batik Reborn sends one person to a real batik workshop in Yogyakarta, Solo, or Cirebon, it has done its job.</p>
+      <hr>
+      <p><em>Batik Reborn: <a href="https://batik-reborn.pages.dev">live app</a> · <a href="https://github.com/dannytungadi5/batik-reborn">source on GitHub</a> (MIT) · built with Kiro for <a href="https://kiroween.devpost.com">Kiroween 2026</a>.</em></p>
+      <p><strong>Watch the 1-minute demo:</strong> <a href="https://youtu.be/ARqLYIPEE-M">https://youtu.be/ARqLYIPEE-M</a></p>
+  </article>
+</body>
+</html>
