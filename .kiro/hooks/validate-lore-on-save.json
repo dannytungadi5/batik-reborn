@@ -1,0 +1,13 @@
+{
+  "event": "file_save",
+  "filter": {
+    "pattern": "public/js/encyclopedia.js"
+  },
+  "action": {
+    "type": "command",
+    "command": "node -e \"import('./public/js/encyclopedia.js').then(({LORE})=>{const req=['origin','meaning','etiquette'];Object.entries(LORE).forEach(([id,lore])=>{['region','era','meaning','etiquette'].forEach(f=>{if(!lore[f]||lore[f].trim()===''){console.error(`LORE[${id}].${f} is missing or empty`);process.exit(1)}})});console.log('Lore validation: all motifs have region, era, meaning, and etiquette')})\"",
+    "reportStdout": true,
+    "reportStderr": true,
+    "failureMessage": "Encyclopedia lore validation failed. Every motif must have region, era, meaning, and etiquette fields."
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><style>body{background:#f7f1e3;font-family:monospace} .cell{margin:8px;display:inline-block} svg{display:block;border:1px solid #999}</style></head>
+<body>
+<div id="grid"></div>
+<script type="module">
+import { documentSVG } from "../public/js/engine.js";
+import kawung from "../public/js/motifs/kawung.js";
+import truntum from "../public/js/motifs/truntum.js";
+import lereng from "../public/js/motifs/lereng.js";
+import megaMendung from "../public/js/motifs/mega-mendung.js";
+import parang from "../public/js/motifs/parang.js";
+import sidomukti from "../public/js/motifs/sidomukti.js";
+import { PALETTES } from "../public/js/palettes.js";
+
+const motifs = [parang, kawung, megaMendung, truntum, sidomukti, lereng];
+const grid = document.getElementById("grid");
+motifs.forEach((m, i) => {
+  const pal = PALETTES[i % PALETTES.length];
+  const params = { colors: pal.colors, density: 1, scale: 1, rotation: m.defaultRotation || 0 };
+  const div = document.createElement("div");
+  div.className = "cell";
+  div.innerHTML = `<div>${m.name} / ${pal.name}</div>` + documentSVG(m, params, 400, 300);
+  grid.appendChild(div);
+});
+</script>
+</body>
+</html>

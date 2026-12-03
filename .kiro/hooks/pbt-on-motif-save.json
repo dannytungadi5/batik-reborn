@@ -1,0 +1,13 @@
+{
+  "event": "file_save",
+  "filter": {
+    "pattern": "public/js/motifs/*.js"
+  },
+  "action": {
+    "type": "command",
+    "command": "node tests/run.mjs",
+    "reportStdout": true,
+    "reportStderr": true,
+    "failureMessage": "Property-based tests failed. Review the output above and fix the motif implementation."
+  }
+}

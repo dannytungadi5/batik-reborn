@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "batik-motifs": {
+      "command": "node",
+      "args": [
+        "/downloads/batik-reborn/mcp/batik-motifs.js"
+      ],
+      "autoApprove": [
+        "list_motifs",
+        "get_motif"
+      ]
+    }
+  }
+}

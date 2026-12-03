@@ -1,0 +1,11 @@
+{
+  "name": "batik-reborn",
+  "version": "1.0.0",
+  "description": "Procedural batik motif generator and motif encyclopedia. Kiroween 2026, category Resurrection.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "serve": "python3 -m http.server 8899 --directory public"
+  }
+}
