@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<div class="stage"><div class="pattern" id="pat"></div><div class="veil"></div><div class="caption" id="cap"></div></div>
+<script type="module">
+import { documentSVG } from "/public/js/engine.js";
+import { PALETTES } from "/public/js/palettes.js";
+import { LORE } from "/public/js/encyclopedia.js";
+const mods = {
+  parang: ["/public/js/motifs/parang.js", 45, 0],
+  kawung: ["/public/js/motifs/kawung.js", 0, 1],
+};
+const q = new URLSearchParams(location.search);
+const id = q.get("m") || "parang";
+const [url, rot, pi] = mods[id];
+const m = (await import(url)).default;
+const pal = PALETTES[pi];
+pat.innerHTML = documentSVG(m, { colors: pal.colors, density: 1, scale: 2.2, rotation: rot, seed: 7 }, 1280, 900);
+const lore = LORE[id];
+cap.innerHTML = `<div class="no">${lore.era}</div><h1>${m.name}</h1><p>${lore.meaning}</p>`;
+</script>

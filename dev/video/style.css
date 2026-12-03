@@ -1,0 +1,22 @@
+* { margin: 0; box-sizing: border-box; }
+body { font-family: "Fraunces", Georgia, serif; background: #f6efe0; color: #2e1a0e; overflow: hidden; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+.stage { width: 1280px; height: 900px; position: relative; }
+.pattern { position: absolute; inset: 0; }
+.pattern svg { width: 100%; height: 100%; display: block; }
+.veil { position: absolute; inset: 0; background: linear-gradient(180deg, #f6efe000 30%, #f6efe0e6 78%, #f6efe0 100%); }
+.caption { position: absolute; left: 64px; bottom: 56px; max-width: 640px; animation: up 1.1s cubic-bezier(.2,.8,.3,1) both; }
+.caption .no { font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: #b5542a; margin-bottom: 10px; }
+.caption h1 { font-size: 64px; font-weight: 900; line-height: 1.02; margin-bottom: 14px; }
+.caption p { font-size: 22px; line-height: 1.45; color: #4a3220; }
+@keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* title + close cards */
+.card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: #f6efe0; }
+.card .kicker { font-family: "IBM Plex Mono", monospace; letter-spacing: .3em; font-size: 16px; text-transform: uppercase; color: #b5542a; margin-bottom: 26px; animation: up .9s .1s both; }
+.card h1 { font-size: 108px; font-weight: 900; animation: up 1s .25s both; }
+.card .tag { font-style: italic; font-size: 30px; color: #4a3220; margin-top: 22px; animation: up 1s .5s both; }
+.card .urls { font-family: "IBM Plex Mono", monospace; font-size: 19px; line-height: 2; color: #4a3220; margin-top: 30px; animation: up 1s .55s both; }
+.card .urls b { color: #b5542a; }
+.band { position: absolute; left: 0; right: 0; height: 150px; overflow: hidden; opacity: .9; }
+.band svg { width: 100%; height: 100%; display: block; }
+.band.top { top: 0; } .band.bottom { bottom: 0; }

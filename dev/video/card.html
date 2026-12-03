@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<div class="stage"><div class="card" id="card"></div><div class="band top" id="bandT"></div><div class="band bottom" id="bandB"></div></div>
+<script type="module">
+import { documentSVG } from "/public/js/engine.js";
+import parang from "/public/js/motifs/parang.js";
+import { PALETTES } from "/public/js/palettes.js";
+const q = new URLSearchParams(location.search);
+const mode = q.get("mode") || "open";
+const pal = PALETTES[0];
+const svg = documentSVG(parang, { colors: pal.colors, density: 2, scale: 1.4, rotation: 45, seed: 7 }, 1280, 150);
+bandT.innerHTML = svg; bandB.innerHTML = svg;
+card.innerHTML = mode === "open"
+  ? `<div class="kicker">Kiroween 2026 · Resurrection</div><h1>Batik Reborn</h1><div class="tag">A dying art, streaming again.</div>`
+  : `<div class="kicker">Six motifs · one loom · zero servers</div><h1 style="font-size:84px">Batik Reborn</h1><div class="urls"><b>batik-reborn.pages.dev</b><br>github.com/dannytungadi5/batik-reborn · open source (MIT)</div>`;
+</script>
