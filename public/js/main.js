@@ -40,6 +40,10 @@ function renderCloth() {
 }
 
 function renderCatalog() {
+  const cat = document.querySelector(".catalog");
+  cat.classList.remove("renew");
+  void cat.offsetWidth;
+  cat.classList.add("renew");
   const lore = LORE[state.motif.id];
   const no = String(MOTIFS.indexOf(state.motif) + 1).padStart(3, "0");
   $("cat-no").textContent = `No. ${no}`;
